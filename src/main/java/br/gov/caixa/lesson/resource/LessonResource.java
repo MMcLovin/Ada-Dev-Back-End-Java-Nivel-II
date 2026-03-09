@@ -11,6 +11,7 @@ import jakarta.ws.rs.core.Response;
 
 import static br.gov.caixa.shared.constants.ApiPaths.COURSES;
 
+@Path(COURSES)
 public class LessonResource {
     @Inject
     LessonService lessonService;
@@ -24,7 +25,10 @@ public class LessonResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response create(@Valid LessonRequest lessonRequest, @PathParam("courseId") Long courseId){
         var lesson = mapper.toEntity(lessonRequest);
-        var responseEntity = lessonService.create(lesson);
+        var responseEntity = lessonService.create(courseId, lesson);
+        if (responseEntity == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
         var response = mapper.toResponse(responseEntity);
         return Response.status(Response.Status.CREATED).entity(response).build();
     }

@@ -18,13 +18,17 @@ public class LessonService {
     CourseRepository courseRepository;
 
     @Transactional
-    public Lesson create(Lesson lesson){
-        lessonRepository.persist(lesson);
-        return lesson;
+    public Lesson create(Long courseId, Lesson lesson) {
+        var course = courseRepository.findById(courseId);
+        if (course != null) {
+            lesson.setCourse(course);
+            lessonRepository.persist(lesson);
+            return lesson;
+        }
+        return null;
     }
 
     public List<Lesson> getLessons(Long courseId) {
-        //todo: fazer o hql
-        return null;
+        return lessonRepository.find("course.id", courseId).list();
     }
 }
