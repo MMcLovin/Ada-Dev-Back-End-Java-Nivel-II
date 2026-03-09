@@ -19,10 +19,20 @@ public class CourseService {
     }
 
     @Transactional
-    public void create(){}
+    public Course create(Course course) {
+        courseRepository.persist(course);
+        return course;
+    }
 
     @Transactional
-    public void update(){}
+    public Course update(Long id, Course courseData) {
+        Course course = courseRepository.findById(id);
+        if (course != null) {
+            course.setName(courseData.getName());
+            return course;
+        }
+        return null;
+    }
 
     public Boolean deleteById(Long id){
         Course course = courseRepository.findById(id);

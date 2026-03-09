@@ -22,6 +22,9 @@ public class CourseResource {
     @Inject
     CourseMapper mapper;
 
+    @Inject
+    jakarta.ws.rs.core.UriInfo uriInfo;
+
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAll(){
@@ -34,10 +37,11 @@ public class CourseResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response create(@Valid CourseRequest courseRequest){
-        //todo: implementar
-        // retornar 201
-        // retornar Location no header
-        return null;
+        var course = mapper.toEntity(courseRequest);
+        var createdCourse = courseService.create(course);
+        var response = mapper.toResponse(createdCourse);
+        var uri = uriInfo.getAbsolutePathBuilder().path(createdCourse.getId().toString()).build();
+        return Response.created(uri).entity(response).build();
     }
 
     @Path("/{id}")
@@ -48,16 +52,21 @@ public class CourseResource {
             @PathParam("id") Long courseId,
             @Valid CourseRequest courseRequest
     ){
-        //todo: implementar
-        // retornar 404 se não encontrado
-        return null;
+        var courseData = mapper.toEntity(courseRequest);
+        var updatedCourse = courseService.update(courseId, courseData);
+        if (updatedCourse == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        var response = mapper.toResponse(updatedCourse);
+        return Response.status(Response.Status.OK).entity(response).build();
     }
 
     @Path("/{id}")
     @DELETE
-    public void delete(@PathParam("id") Long courseId){
-        var status = Response.Status.NOT_FOUND;
-        if(courseService.deleteById(courseId)) status = Response.Status.NO_CONTENT;
-        Response.status(status).build();
+    public Response delete(@PathParam("id") Long courseId){
+        if(courseService.deleteById(courseId)) {
+            return Response.status(Response.Status.NO_CONTENT).build();
+        }
+        return Response.status(Response.Status.NOT_FOUND).build();
     }
 }
