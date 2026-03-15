@@ -30,7 +30,7 @@ public class Course extends PanacheEntityBase {
     @Size(min = 3)
     private String name;
 
-    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @JsonManagedReference
     private List<Lesson> lessons = new ArrayList<>();
 

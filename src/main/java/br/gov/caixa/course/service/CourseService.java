@@ -34,6 +34,11 @@ public class CourseService {
         return null;
     }
 
+    public Course getById(Long id) {
+        return courseRepository.findById(id);
+    }
+
+    @Transactional
     public Boolean deleteById(Long id){
         Course course = courseRepository.findById(id);
         if (course != null){

@@ -33,6 +33,18 @@ public class CourseResource {
         return Response.status(Response.Status.OK).entity(responseList).build();
     }
 
+    @Path("/{id}")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getById(@PathParam("id") Long id){
+        var course = courseService.getById(id);
+        if (course == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        var response = mapper.toResponse(course);
+        return Response.status(Response.Status.OK).entity(response).build();
+    }
+
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
