@@ -4,6 +4,9 @@ import br.gov.caixa.course.mapper.CourseMapper;
 import br.gov.caixa.course.resource.dtos.request.CourseRequest;
 import br.gov.caixa.course.resource.dtos.response.CourseResponse;
 import br.gov.caixa.course.service.CourseService;
+import br.gov.caixa.shared.constants.UserRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
@@ -25,6 +28,7 @@ public class CourseResource {
     @Inject
     jakarta.ws.rs.core.UriInfo uriInfo;
 
+    @PermitAll
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAll(){
@@ -33,6 +37,7 @@ public class CourseResource {
         return Response.status(Response.Status.OK).entity(responseList).build();
     }
 
+    @PermitAll
     @Path("/{id}")
     @GET
     @Produces(MediaType.APPLICATION_JSON)
@@ -45,6 +50,7 @@ public class CourseResource {
         return Response.status(Response.Status.OK).entity(response).build();
     }
 
+    @RolesAllowed(UserRoles.ADMIN)
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -56,6 +62,7 @@ public class CourseResource {
         return Response.created(uri).entity(response).build();
     }
 
+    @RolesAllowed(UserRoles.ADMIN)
     @Path("/{id}")
     @PUT
     @Consumes(MediaType.APPLICATION_JSON)
@@ -73,6 +80,7 @@ public class CourseResource {
         return Response.status(Response.Status.OK).entity(response).build();
     }
 
+    @RolesAllowed(UserRoles.ADMIN)
     @Path("/{id}")
     @DELETE
     public Response delete(@PathParam("id") Long courseId){

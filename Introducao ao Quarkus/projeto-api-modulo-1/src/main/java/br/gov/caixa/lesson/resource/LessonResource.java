@@ -3,6 +3,9 @@ package br.gov.caixa.lesson.resource;
 import br.gov.caixa.lesson.mapper.LessonMapper;
 import br.gov.caixa.lesson.resource.dtos.request.LessonRequest;
 import br.gov.caixa.lesson.service.LessonService;
+import br.gov.caixa.shared.constants.UserRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
@@ -19,6 +22,7 @@ public class LessonResource {
     @Inject
     LessonMapper mapper;
 
+    @RolesAllowed(UserRoles.ADMIN)
     @Path("/{courseId}/lessons")
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -33,6 +37,7 @@ public class LessonResource {
         return Response.status(Response.Status.CREATED).entity(response).build();
     }
 
+    @PermitAll
     @Path("/{courseId}/lessons")
     @GET
     @Produces(MediaType.APPLICATION_JSON)
